@@ -1,18 +1,10 @@
 import { Injectable } from '@nestjs/common';
-
+import { PrismaService } from 'src/prisma/prisma.service';
 @Injectable()
 export class ProductsRepository {
-  private products = [
-    { id: 1, name: 'Keyboard' },
-    { id: 2, name: 'Mouse' },
-    { id: 3, name: 'Monitor' },
-  ];
+  constructor(private prisma: PrismaService) {}
 
   findAll() {
-    return this.products;
-  }
-
-  findById(id: number) {
-    return this.products.find((p) => p.id === id);
+    return this.prisma.product.findMany();
   }
 }

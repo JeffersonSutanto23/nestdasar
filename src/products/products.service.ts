@@ -5,7 +5,11 @@ import { ProductsRepository } from './products.repository';
 export class ProductsService {
   constructor(private repo: ProductsRepository) {}
 
-  getAll() {
+  findAll() {
     return this.repo.findAll();
+  }
+
+  create(data: { name: string; price: number }) {
+    return { message: 'Product created', data };
   }
 }
